@@ -22,7 +22,7 @@ const sharingDurations = [
 ]
 
 const SHOPEE_CHECKOUT_URL = import.meta.env.VITE_SHOPEE_URL || 'https://t.co/shjGKrKXm0'
-const X_PROFILE_URL = import.meta.env.VITE_X_URL || 'https://x.com/'
+const X_PROFILE_URL = import.meta.env.VITE_X_URL || 'https://x.com/skrrtpapa'
 const WHATSAPP_NUMBER = '6285947527937'
 
 function whatsappLink(message) {
@@ -31,6 +31,7 @@ function whatsappLink(message) {
 
 const whatsappMessages = {
   contact: 'Halo kak, saya baru lihat website JStar dan ingin konsultasi dulu soal paket ChatGPT Plus yang paling cocok untuk kebutuhan saya.',
+  menu: 'Halo kak, saya baru buka website JStar dan ingin tanya langsung soal paket ChatGPT Plus yang paling cocok untuk kebutuhan saya.',
   sharing: 'Halo kak, saya tertarik dengan paket Plus Sharing. Bisa bantu jelaskan pilihan durasi dan proses aktivasinya?',
   private: 'Halo kak, saya ingin pesan paket Plus Private untuk 1 bulan. Apakah saat ini masih tersedia dan bagaimana proses aktivasinya?',
 }
@@ -152,12 +153,13 @@ function Header() {
         />
       </div>
       {menuOpen && (
-        <nav className="absolute left-3 right-3 overflow-hidden rounded-[22px] border border-white/70 bg-white/90 p-2 shadow-[0_12px_30px_rgba(0,0,0,.12)] backdrop-blur-xl md:hidden" style={{ top: menuOffset }}>
-          <a onClick={() => setMenuOpen(false)} href="#top" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">Tentang</a>
-          <a onClick={() => setMenuOpen(false)} href="#paket" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">Paket</a>
-          <a onClick={() => setMenuOpen(false)} href={SHOPEE_CHECKOUT_URL} target="_blank" rel="noreferrer" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">Shopee</a>
-        </nav>
-      )}
+          <nav className="absolute left-3 right-3 overflow-hidden rounded-[22px] border border-white/70 bg-white/90 p-2 shadow-[0_12px_30px_rgba(0,0,0,.12)] backdrop-blur-xl md:hidden" style={{ top: menuOffset }}>
+            <a onClick={() => setMenuOpen(false)} href="#top" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">Tentang</a>
+            <a onClick={() => setMenuOpen(false)} href="#paket" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">Paket</a>
+            <a onClick={() => setMenuOpen(false)} href={SHOPEE_CHECKOUT_URL} target="_blank" rel="noreferrer" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">Shopee</a>
+            <a onClick={() => setMenuOpen(false)} href={whatsappLink(whatsappMessages.menu)} target="_blank" rel="noreferrer" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">WhatsApp</a>
+          </nav>
+        )}
     </header>
   )
 }
@@ -280,6 +282,7 @@ function Footer() {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <span className="inline-flex items-center gap-2"><BrandMark compact /><span>© 2026</span></span>
           <a href={X_PROFILE_URL} target="_blank" rel="noreferrer" className="underline underline-offset-2">X</a>
+          <a href={whatsappLink(whatsappMessages.contact)} target="_blank" rel="noreferrer" className="underline underline-offset-2">WhatsApp</a>
           <a href={SHOPEE_CHECKOUT_URL} target="_blank" rel="noreferrer" className="underline underline-offset-2">Shopee</a>
         </div>
       </div>
