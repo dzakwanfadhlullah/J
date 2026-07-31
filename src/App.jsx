@@ -21,7 +21,7 @@ const sharingDurations = [
   ['1 bulan', 'Rp 30.000'],
 ]
 
-const SHOPEE_CHECKOUT_URL = import.meta.env.VITE_SHOPEE_URL || 'https://shopee.co.id/'
+const SHOPEE_CHECKOUT_URL = import.meta.env.VITE_SHOPEE_URL || 'https://t.co/shjGKrKXm0'
 const X_PROFILE_URL = import.meta.env.VITE_X_URL || 'https://x.com/'
 const WHATSAPP_NUMBER = '6285947527937'
 
@@ -41,6 +41,13 @@ const privateFeatures = [
   { label: 'Memori lebih luas antarpercakapan', icon: BrainCircuit },
   { label: 'Kuota Riset Mendalam lebih besar', icon: Search },
   { label: 'Akses agen coding Codex', icon: Code2 },
+]
+
+const sharingFeatures = [
+  { label: 'Model AI tingkat lanjut', icon: Sparkles },
+  { label: 'Pembuatan gambar dengan mode Thinking', icon: ImageIcon },
+  { label: 'Memori lebih luas antarpercakapan', icon: BrainCircuit },
+  { label: 'Kuota Riset Mendalam lebih besar', icon: Search },
 ]
 
 function BrandMark({ compact = false }) {
@@ -176,7 +183,7 @@ function FeatureRow({ children, trailing, icon: Icon }) {
   )
 }
 
-function PricingCard({ title, description, price, suffix, button, children, note, whatsappMessage, featured = false }) {
+function PricingCard({ title, description, price, suffix, button, children, note, whatsappMessage, featured = false, extraLabel, extraChildren }) {
   return (
     <article className={`flex min-h-[758px] w-full max-w-[334px] flex-col overflow-hidden border-[0.889px] ${featured ? 'rounded-[14px] border-[#b9dafe] bg-[linear-gradient(180deg,#e8f4ff_0%,#f2f8ff_38%,#ffffff_82%)] shadow-[0_14px_36px_rgba(47,128,237,.08)]' : 'rounded-[6px] border-black/[.07] bg-white'}`} data-node-id={featured ? '170:1939' : '170:1866'}>
       <div className={`flex min-h-[258px] flex-col gap-7 border-b-[0.889px] px-3 pb-5 pt-3 ${featured ? 'border-[#cce3fb]' : 'border-black/[.05]'}`} data-node-id={featured ? '170:1940' : '170:1867'}>
@@ -203,8 +210,16 @@ function PricingCard({ title, description, price, suffix, button, children, note
             {title === 'Plus Sharing' ? 'Pilih durasi:' : 'Termasuk dalam paket:'}
           </div>
           <ul className="mt-5 flex flex-col gap-3">{children}</ul>
+          {extraChildren && (
+            <>
+              <div className={`mt-6 border-b-[0.889px] py-[18px] text-center text-sm font-semibold leading-[22.96px] tracking-[-0.14px] text-[#0d0d0d] ${featured ? 'border-[#cce3fb]' : 'border-black/[.05]'}`}>
+                {extraLabel || 'Termasuk dalam paket:'}
+              </div>
+              <ul className="mt-5 flex flex-col gap-3">{extraChildren}</ul>
+            </>
+          )}
         </div>
-        <p className="text-sm leading-[17.5px] tracking-[-0.14px] text-[#5d5d5d] underline underline-offset-2">{note}</p>
+        {note && <p className="text-sm leading-[17.5px] tracking-[-0.14px] text-[#5d5d5d] underline underline-offset-2">{note}</p>}
       </div>
     </article>
   )
@@ -221,7 +236,15 @@ function Pricing() {
           </div>
         </div>
         <div className="flex flex-col items-center justify-center gap-6 md:flex-row md:items-stretch" data-node-id="170:1784">
-          <PricingCard title="Plus Sharing" description="Akses Plus fleksibel untuk tugas dan proyek sehari-hari" price="Mulai Rp 8.000" suffix="/ hari" button="Pilih Sharing" note="Lima pilihan durasi tersedia" whatsappMessage={whatsappMessages.sharing}>
+          <PricingCard
+            title="Plus Sharing"
+            description="Akses Plus fleksibel untuk tugas dan proyek sehari-hari"
+            price="Mulai Rp 8.000"
+            suffix="/ hari"
+            button="Pilih Sharing"
+            whatsappMessage={whatsappMessages.sharing}
+            extraChildren={sharingFeatures.map(({ label, icon }) => <FeatureRow key={label} icon={icon}>{label}</FeatureRow>)}
+          >
             {sharingDurations.map(([duration, price]) => <FeatureRow key={duration} icon={Clock3} trailing={price}>{duration}</FeatureRow>)}
           </PricingCard>
           <PricingCard featured title="Plus Private" description="Ruang personal untuk penggunaan rutin dan pekerjaan serius" price="Rp 120.000" suffix="/ bulan" button="Pilih Private" note="Garansi satu bulan penuh" whatsappMessage={whatsappMessages.private}>
