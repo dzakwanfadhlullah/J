@@ -71,11 +71,11 @@ function Logo() {
 function WorkspaceBadge() {
   return (
     <div
-      className="inline-flex items-center gap-[5px] rounded-full border border-white/55 bg-[linear-gradient(180deg,rgba(255,255,255,.72)_0%,rgba(255,255,255,.34)_100%)] px-2.5 py-[5px] shadow-[0_1px_2px_rgba(0,0,0,.04),inset_0_1px_0_rgba(255,255,255,.92)] backdrop-blur-md"
+      className="inline-flex items-center gap-[3px] rounded-full border border-white/50 bg-[linear-gradient(180deg,rgba(255,255,255,.72)_0%,rgba(255,255,255,.34)_100%)] px-2 py-[4px] shadow-[0_1px_2px_rgba(0,0,0,.04),inset_0_1px_0_rgba(255,255,255,.92)] backdrop-blur-md"
       data-node-id="112:7950"
     >
       <BrandMark compact />
-      <span className="text-[13px] font-medium leading-none tracking-[-0.01em] text-[#101010]">Workspace</span>
+      <span className="text-[11px] font-medium leading-none tracking-[-0.01em] text-[#101010]">Workspace</span>
     </div>
   )
 }
@@ -164,9 +164,9 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="flex flex-col items-center px-4 pb-20 pt-[94px] text-center" data-node-id="170:1743">
+    <section id="top" className="flex flex-col items-center px-4 pb-20 pt-[84px] text-center" data-node-id="170:1743">
       <div className="flex items-center" data-node-id="170:1748"><WorkspaceBadge /></div>
-      <h1 className="mt-5 text-[48px] font-medium leading-none tracking-[-1.92px] text-[#0d0d0d] sm:text-[64px]" data-node-id="170:1751">ChatGPT Plus</h1>
+      <h1 className="mt-3 text-[48px] font-medium leading-none tracking-[-1.92px] text-[#0d0d0d] sm:text-[64px]" data-node-id="170:1751">ChatGPT Plus</h1>
       <p className="mt-8 max-w-[560px] text-[17px] leading-7 tracking-[-0.17px] text-[#0d0d0d]" data-node-id="170:1754">Pilih akses fleksibel untuk kebutuhan pribadi maupun pekerjaan Anda.</p>
     </section>
   )
@@ -264,7 +264,7 @@ function Pricing() {
               <p className="mt-1 text-sm leading-[22.96px] tracking-[-0.14px] text-[#7a6a5c]">Klik tautan di bawah untuk melanjutkan pesanan melalui marketplace.</p>
             </div>
           </div>
-          <a href={SHOPEE_CHECKOUT_URL} target="_blank" rel="noreferrer" className="relative inline-flex min-h-9 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#ff8d46_0%,#f56f1a_100%)] px-5 text-sm font-medium leading-[22.96px] tracking-[-0.14px] text-white shadow-[0_10px_20px_rgba(245,111,26,.18)] transition-transform transition-shadow hover:-translate-y-[1px] hover:shadow-[0_14px_26px_rgba(245,111,26,.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f56f1a]/25 focus-visible:ring-offset-2">
+          <a href={SHOPEE_CHECKOUT_URL} target="_blank" rel="noreferrer" className="relative ml-[60px] inline-flex min-h-9 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#ff8d46_0%,#f56f1a_100%)] px-5 text-sm font-medium leading-[22.96px] tracking-[-0.14px] text-white shadow-[0_10px_20px_rgba(245,111,26,.18)] transition-transform transition-shadow hover:-translate-y-[1px] hover:shadow-[0_14px_26px_rgba(245,111,26,.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f56f1a]/25 focus-visible:ring-offset-2 sm:ml-0">
             Checkout via Shopee <ArrowUpRight className="ml-1" size={15} strokeWidth={1.8} />
           </a>
         </aside>
