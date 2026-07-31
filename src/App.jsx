@@ -150,14 +150,14 @@ function Header() {
           style={{ opacity: eased }}
           data-node-id="103:2780"
         />
-        {menuOpen && (
-          <nav className="absolute left-2 right-2 overflow-hidden rounded-[22px] border border-white/70 bg-white/90 p-2 shadow-[0_12px_30px_rgba(0,0,0,.12)] backdrop-blur-xl md:hidden" style={{ top: menuOffset }}>
-            <a onClick={() => setMenuOpen(false)} href="#top" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">Tentang</a>
-            <a onClick={() => setMenuOpen(false)} href="#paket" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">Paket</a>
-            <a onClick={() => setMenuOpen(false)} href={SHOPEE_CHECKOUT_URL} target="_blank" rel="noreferrer" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">Shopee</a>
-          </nav>
-        )}
       </div>
+      {menuOpen && (
+        <nav className="absolute left-3 right-3 overflow-hidden rounded-[22px] border border-white/70 bg-white/90 p-2 shadow-[0_12px_30px_rgba(0,0,0,.12)] backdrop-blur-xl md:hidden" style={{ top: menuOffset }}>
+          <a onClick={() => setMenuOpen(false)} href="#top" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">Tentang</a>
+          <a onClick={() => setMenuOpen(false)} href="#paket" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">Paket</a>
+          <a onClick={() => setMenuOpen(false)} href={SHOPEE_CHECKOUT_URL} target="_blank" rel="noreferrer" className="block rounded-xl px-4 py-3 text-[16px] tracking-[-0.32px] hover:bg-black/[.04]">Shopee</a>
+        </nav>
+      )}
     </header>
   )
 }
