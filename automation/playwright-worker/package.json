@@ -1,0 +1,7 @@
+{
+  "name": "jstar-x-playwright-worker",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node src/server.js", "login": "node src/login.js" },
+  "dependencies": { "express": "^5.1.0", "playwright": "^1.54.0" }
+}

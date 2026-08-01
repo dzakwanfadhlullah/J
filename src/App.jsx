@@ -125,6 +125,8 @@ const goFeatures = [
 const entertainmentServices = [
   {
     name: 'Spotify',
+    sku: 'spotify_1m',
+    variantOptions: [['spotify_1m', '1 bulan', 'Rp 20.000']],
     plan: 'Premium Standard',
     category: 'Musik',
     price: 'Rp 20.000',
@@ -146,6 +148,8 @@ const entertainmentServices = [
   },
   {
     name: 'Netflix',
+    sku: 'netflix_1m',
+    variantOptions: [['netflix_1m', '1 bulan', 'Rp 35.000']],
     plan: 'Mobile hingga Premium',
     category: 'Streaming',
     price: 'Rp 35.000',
@@ -167,6 +171,8 @@ const entertainmentServices = [
   },
   {
     name: 'Gemini',
+    sku: 'gemini_18m',
+    variantOptions: [['gemini_18m', '18 bulan', 'Rp 50.000']],
     plan: 'Google AI Pro',
     category: 'AI',
     price: 'Rp 50.000',
@@ -189,6 +195,8 @@ const entertainmentServices = [
   },
   {
     name: 'CapCut',
+    sku: 'capcut_1d',
+    variantOptions: [['capcut_1d', '1 hari', 'Rp 5.000'], ['capcut_3d', '3 hari', 'Rp 10.000'], ['capcut_7d', '7 hari', 'Rp 15.000'], ['capcut_1m', '1 bulan', 'Rp 50.000']],
     plan: 'CapCut Pro',
     category: 'Video',
     price: 'Mulai Rp 5.000',
@@ -211,6 +219,8 @@ const entertainmentServices = [
   },
   {
     name: 'Canva',
+    sku: 'canva_1d',
+    variantOptions: [['canva_1d', '1 hari', 'Rp 1.000'], ['canva_3d', '3 hari', 'Rp 2.000'], ['canva_7d', '7 hari', 'Rp 3.000'], ['canva_1m', '1 bulan', 'Rp 5.000']],
     plan: 'Canva Pro',
     category: 'Desain',
     price: 'Mulai Rp 1.000',
@@ -387,7 +397,7 @@ function FeatureRow({ children, trailing, icon: Icon }) {
   )
 }
 
-function PricingCard({ title, description, price, suffix, button, children, note, whatsappMessage, featured = false, extraLabel, extraChildren }) {
+function PricingCard({ title, description, price, suffix, button, children, note, whatsappMessage, featured = false, extraLabel, extraChildren, sku, variantOptions, onCheckout }) {
   return (
     <article className={`flex min-h-[758px] w-full max-w-[334px] flex-col overflow-hidden border-[2.5px] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(0,0,0,.10)] ${featured ? 'rounded-[14px] border-[#8fc3fa] bg-[linear-gradient(180deg,#e8f4ff_0%,#f2f8ff_38%,#ffffff_82%)] shadow-[0_14px_36px_rgba(47,128,237,.08)]' : 'rounded-[6px] border-black/[.16] bg-white'}`} data-node-id={featured ? '170:1939' : '170:1866'}>
       <div className={`flex min-h-[258px] flex-col gap-7 border-b-[0.889px] px-3 pb-5 pt-3 ${featured ? 'border-[#cce3fb]' : 'border-black/[.05]'}`} data-node-id={featured ? '170:1940' : '170:1867'}>
@@ -403,9 +413,9 @@ function PricingCard({ title, description, price, suffix, button, children, note
             <span className="text-[30px] font-medium leading-[30px] tracking-[-0.3px] text-[#0d0d0d]">{price}</span>
             <span className="pb-[1px] text-sm leading-[17.5px] tracking-[-0.14px] text-[#5d5d5d]">{suffix}</span>
           </div>
-          <a href={whatsappLink(whatsappMessage)} target="_blank" rel="noreferrer" className={`flex min-h-9 w-full items-center justify-center rounded-full px-5 text-sm font-medium leading-[22.96px] tracking-[-0.14px] text-white transition-colors ${featured ? 'bg-[#2f80ed] hover:bg-[#2473dc]' : 'bg-[#0d0d0d] hover:bg-[#252525]'}`}>
+          <button type="button" onClick={() => onCheckout?.({ sku, title, variantOptions, whatsappMessage })} className={`flex min-h-9 w-full items-center justify-center rounded-full px-5 text-sm font-medium leading-[22.96px] tracking-[-0.14px] text-white transition-colors ${featured ? 'bg-[#2f80ed] hover:bg-[#2473dc]' : 'bg-[#0d0d0d] hover:bg-[#252525]'}`}>
             {button}<ArrowUpRight className="ml-1" size={15} strokeWidth={1.8} />
-          </a>
+          </button>
         </div>
       </div>
       <div className="flex flex-1 flex-col justify-between gap-6 px-4 pb-6">
@@ -429,7 +439,7 @@ function PricingCard({ title, description, price, suffix, button, children, note
   )
 }
 
-function GoPricingCard() {
+function GoPricingCard({ onCheckout }) {
   return (
     <PricingCard
       title="ChatGPT Go"
@@ -438,6 +448,9 @@ function GoPricingCard() {
       suffix="/ hari"
       button="Pilih Go"
       whatsappMessage={whatsappMessages.go}
+      sku="chatgpt_go_1d"
+      variantOptions={[['chatgpt_go_1d', '1 hari', 'Rp 8.000'], ['chatgpt_go_3d', '3 hari', 'Rp 16.000'], ['chatgpt_go_7d', '7 hari', 'Rp 20.000'], ['chatgpt_go_14d', '2 minggu', 'Rp 25.000'], ['chatgpt_go_1m', '1 bulan', 'Rp 30.000']]}
+      onCheckout={onCheckout}
       extraChildren={goFeatures.map(({ label, icon }) => <FeatureRow key={label} icon={icon}>{label}</FeatureRow>)}
     >
       {sharingDurations.map(([duration, price]) => <FeatureRow key={duration} icon={Clock3} trailing={price}>{duration}</FeatureRow>)}
@@ -445,7 +458,7 @@ function GoPricingCard() {
   )
 }
 
-function SharingPricingCard() {
+function SharingPricingCard({ onCheckout }) {
   return (
     <PricingCard
       title="Plus Sharing"
@@ -454,6 +467,9 @@ function SharingPricingCard() {
       suffix="/ hari"
       button="Pilih Sharing"
       whatsappMessage={whatsappMessages.sharing}
+      sku="chatgpt_plus_sharing_1d"
+      variantOptions={[['chatgpt_plus_sharing_1d', '1 hari', 'Rp 8.000'], ['chatgpt_plus_sharing_3d', '3 hari', 'Rp 16.000'], ['chatgpt_plus_sharing_7d', '7 hari', 'Rp 20.000'], ['chatgpt_plus_sharing_14d', '2 minggu', 'Rp 25.000'], ['chatgpt_plus_sharing_1m', '1 bulan', 'Rp 30.000']]}
+      onCheckout={onCheckout}
       extraChildren={plusFeatures.filter(({ icon }) => icon !== Code2).map(({ label, icon }) => <FeatureRow key={label} icon={icon}>{label}</FeatureRow>)}
     >
       {sharingDurations.map(([duration, price]) => <FeatureRow key={duration} icon={Clock3} trailing={price}>{duration}</FeatureRow>)}
@@ -461,15 +477,15 @@ function SharingPricingCard() {
   )
 }
 
-function PrivatePricingCard() {
+function PrivatePricingCard({ onCheckout }) {
   return (
-    <PricingCard featured title="Plus Private" description="Ruang personal untuk penggunaan rutin dan pekerjaan serius" price="Rp 120.000" suffix="/ bulan" button="Pilih Private" note="Garansi satu bulan penuh" whatsappMessage={whatsappMessages.private}>
+    <PricingCard featured title="Plus Private" description="Ruang personal untuk penggunaan rutin dan pekerjaan serius" price="Rp 120.000" suffix="/ bulan" button="Pilih Private" note="Garansi satu bulan penuh" whatsappMessage={whatsappMessages.private} sku="chatgpt_plus_private_1m" variantOptions={[['chatgpt_plus_private_1m', '1 bulan', 'Rp 120.000']]} onCheckout={onCheckout}>
       {plusFeatures.map(({ label, icon }) => <FeatureRow key={label} icon={icon}>{label}</FeatureRow>)}
     </PricingCard>
   )
 }
 
-function ServiceCard({ service }) {
+function ServiceCard({ service, onCheckout }) {
   return (
     <article className={`mx-auto flex min-h-[600px] w-[min(334px,calc(100vw-40px))] max-w-none flex-col overflow-hidden rounded-[14px] border-[2.5px] bg-white transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(0,0,0,.10)] md:w-full ${service.accent}`}>
       <div className="flex min-h-[226px] flex-col gap-5 border-b border-black/[.08] px-3.5 pb-5 pt-3.5">
@@ -490,9 +506,9 @@ function ServiceCard({ service }) {
           <span className="text-[24px] font-medium leading-7 tracking-[-0.4px] text-[#0d0d0d]">{service.price}</span>
           <span className="pb-0.5 text-sm text-[#666]">{service.suffix}</span>
         </div>
-        <a href={whatsappLink(service.message)} target="_blank" rel="noreferrer" className={`flex min-h-9 w-full items-center justify-center rounded-full px-5 text-sm font-medium leading-[22.96px] tracking-[-0.14px] text-white transition-colors ${service.buttonStyle}`}>
+        <button type="button" onClick={() => onCheckout?.({ sku: service.variantOptions?.[0]?.[0] || service.sku, title: service.name, variantOptions: service.variantOptions, whatsappMessage: service.message })} className={`flex min-h-9 w-full items-center justify-center rounded-full px-5 text-sm font-medium leading-[22.96px] tracking-[-0.14px] text-white transition-colors ${service.buttonStyle}`}>
           Pilih {service.name} <ArrowUpRight className="ml-1" size={15} strokeWidth={1.8} />
-        </a>
+        </button>
       </div>
       <div className="flex flex-1 flex-col px-4 pb-6">
         {service.priceOptions && (
@@ -521,10 +537,10 @@ const pricingCards = [
 
 const entertainmentCards = entertainmentServices.map((service) => ({
   label: service.name,
-  Component: () => <ServiceCard service={service} />,
+  Component: ({ onCheckout }) => <ServiceCard service={service} onCheckout={onCheckout} />,
 }))
 
-function MobilePricingCarousel({ cards = pricingCards, ariaLabel = 'Pilihan paket ChatGPT' }) {
+function MobilePricingCarousel({ cards = pricingCards, ariaLabel = 'Pilihan paket ChatGPT', onCheckout }) {
   const trackRef = useRef(null)
   const pauseUntilRef = useRef(0)
   const scrollFrameRef = useRef(null)
@@ -584,7 +600,7 @@ function MobilePricingCarousel({ cards = pricingCards, ariaLabel = 'Pilihan pake
       >
         {cards.map(({ label, Component }, index) => (
           <div key={label} className="flex w-full shrink-0 snap-center justify-center px-0.5" aria-label={`${label}, ${index + 1} dari ${cards.length}`}>
-            <Component />
+            <Component onCheckout={onCheckout} />
           </div>
         ))}
       </div>
@@ -609,7 +625,7 @@ function MobilePricingCarousel({ cards = pricingCards, ariaLabel = 'Pilihan pake
   )
 }
 
-function Pricing({ catalog, setCatalog }) {
+function Pricing({ catalog, setCatalog, onCheckout }) {
   return (
     <section id="paket" className="px-5 pb-28 pt-0 lg:px-8" data-node-id="170:1758">
       <div className="mx-auto max-w-[1408px]">
@@ -622,17 +638,17 @@ function Pricing({ catalog, setCatalog }) {
         </div>
         {catalog === 'chatgpt' ? (
           <div key="chatgpt" className="animate-[catalog-in_.35s_ease-out]">
-            <MobilePricingCarousel />
+            <MobilePricingCarousel onCheckout={onCheckout} />
             <div className="hidden items-stretch justify-center gap-6 md:flex md:flex-wrap xl:flex-nowrap" data-node-id="170:1784">
-              {pricingCards.map(({ label, Component }, index) => <Reveal key={label} className="shrink-0" delay={index * 80}><Component /></Reveal>)}
+              {pricingCards.map(({ label, Component }, index) => <Reveal key={label} className="shrink-0" delay={index * 80}><Component onCheckout={onCheckout} /></Reveal>)}
             </div>
           </div>
         ) : (
           <div key="entertainment" className="animate-[catalog-in_.35s_ease-out]">
             <p className="mx-auto mb-8 max-w-[640px] text-center text-sm leading-6 text-[#666]">Pilih layanan hiburan, kreativitas, dan AI yang ingin kamu gunakan.</p>
-            <MobilePricingCarousel cards={entertainmentCards} ariaLabel="Pilihan Entertainment dan AI" />
+            <MobilePricingCarousel cards={entertainmentCards} ariaLabel="Pilihan Entertainment dan AI" onCheckout={onCheckout} />
             <div className="hidden items-stretch justify-center gap-3 md:flex md:flex-nowrap" data-node-id="entertainment-cards">
-              {entertainmentCards.map(({ label, Component }, index) => <Reveal key={label} className="min-w-0 flex-1" delay={index * 80}><Component /></Reveal>)}
+              {entertainmentCards.map(({ label, Component }, index) => <Reveal key={label} className="min-w-0 flex-1" delay={index * 80}><Component onCheckout={onCheckout} /></Reveal>)}
             </div>
           </div>
         )}
@@ -657,6 +673,127 @@ function Pricing({ catalog, setCatalog }) {
         </Reveal>
       </div>
     </section>
+  )
+}
+
+function CheckoutModal({ selection, onClose }) {
+  const [sku, setSku] = useState(selection?.sku || '')
+  const [form, setForm] = useState({ name: '', email: '', phone: '' })
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    setSku(selection?.sku || '')
+    setError('')
+  }, [selection])
+
+  useEffect(() => {
+    if (!selection) return undefined
+    const close = (event) => { if (event.key === 'Escape') onClose() }
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [selection, onClose])
+
+  if (!selection) return null
+  const options = selection.variantOptions || [[selection.sku, 'Paket pilihan', '']]
+
+  const submit = async (event) => {
+    event.preventDefault()
+    setSubmitting(true)
+    setError('')
+    try {
+      const params = new URLSearchParams(window.location.search)
+      const response = await fetch('/api/orders/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sku, customer: form, source: params.get('source') || 'website', source_post_id: params.get('post_id') || null }),
+      })
+      const body = await response.json()
+      if (!response.ok || !body.payment_url) throw new Error(body.error || 'Checkout belum tersedia')
+      window.location.assign(body.payment_url)
+    } catch (submitError) {
+      setError(submitError.message || 'Checkout gagal dimulai')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-[70] grid place-items-end bg-black/25 p-0 backdrop-blur-[2px] sm:place-items-center sm:p-5" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
+      <section role="dialog" aria-modal="true" aria-labelledby="checkout-title" className="max-h-[92vh] w-full overflow-y-auto rounded-t-[24px] border border-black/10 bg-white p-5 shadow-[0_28px_90px_rgba(0,0,0,.24)] sm:max-w-[480px] sm:rounded-[24px] sm:p-6">
+        <div className="flex items-start justify-between gap-5">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[.08em] text-[#777]">Checkout aman</p>
+            <h2 id="checkout-title" className="mt-1 text-[25px] font-medium tracking-[-.5px]">{selection.title}</h2>
+          </div>
+          <button type="button" onClick={onClose} className="grid h-9 w-9 place-items-center rounded-full bg-[#f2f2f2]" aria-label="Tutup checkout"><X size={17} /></button>
+        </div>
+        <form onSubmit={submit} className="mt-6 space-y-4">
+          <label className="block text-sm font-medium">Pilih durasi
+            <select value={sku} onChange={(event) => setSku(event.target.value)} className="mt-2 h-11 w-full rounded-xl border border-black/15 bg-white px-3 text-sm outline-none focus:border-black/40">
+              {options.map(([value, label, price]) => <option key={value} value={value}>{label}{price ? ` · ${price}` : ''}</option>)}
+            </select>
+          </label>
+          <label className="block text-sm font-medium">Nama
+            <input required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} className="mt-2 h-11 w-full rounded-xl border border-black/15 px-3 text-sm outline-none focus:border-black/40" placeholder="Nama pembeli" autoComplete="name" />
+          </label>
+          <label className="block text-sm font-medium">Email
+            <input required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} className="mt-2 h-11 w-full rounded-xl border border-black/15 px-3 text-sm outline-none focus:border-black/40" placeholder="nama@email.com" autoComplete="email" />
+          </label>
+          <label className="block text-sm font-medium">WhatsApp
+            <input required value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} className="mt-2 h-11 w-full rounded-xl border border-black/15 px-3 text-sm outline-none focus:border-black/40" placeholder="08xxxxxxxxxx" inputMode="tel" autoComplete="tel" />
+          </label>
+          {error && <p role="alert" className="rounded-xl bg-[#fff2ef] px-3 py-2.5 text-sm text-[#a23622]">{error}</p>}
+          <button disabled={submitting} type="submit" className="flex h-11 w-full items-center justify-center rounded-full bg-[#111] px-5 text-sm font-medium text-white transition-colors hover:bg-[#292929] disabled:cursor-wait disabled:opacity-60">{submitting ? 'Menyiapkan pembayaran…' : 'Lanjut ke pembayaran'} <ArrowUpRight className="ml-1" size={15} /></button>
+          <a href={whatsappLink(selection.whatsappMessage || whatsappMessages.contact)} target="_blank" rel="noreferrer" className="flex h-10 w-full items-center justify-center rounded-full border border-black/15 px-4 text-sm font-medium text-[#333]">Pesan manual via WhatsApp</a>
+          <p className="text-center text-xs leading-5 text-[#777]">Pembayaran diproses melalui Pakasir. Jangan menutup halaman status setelah membayar.</p>
+        </form>
+      </section>
+    </div>
+  )
+}
+
+function OrderStatusPage() {
+  const [state, setState] = useState({ loading: true, order: null, error: '' })
+  useEffect(() => {
+    const token = new URLSearchParams(window.location.search).get('token')
+    if (!token) { setState({ loading: false, order: null, error: 'Token order tidak ditemukan.' }); return undefined }
+    let stopped = false
+    let timer
+    const load = async () => {
+      try {
+        const response = await fetch(`/api/orders/status?token=${encodeURIComponent(token)}`, { cache: 'no-store' })
+        const body = await response.json()
+        if (!response.ok) throw new Error(body.error || 'Status order tidak tersedia')
+        if (stopped) return
+        setState({ loading: false, order: body.order, error: '' })
+        if (!['FULFILLED', 'FAILED', 'REFUNDED', 'EXPIRED'].includes(body.order.status)) timer = window.setTimeout(load, 3500)
+      } catch (error) {
+        if (!stopped) setState({ loading: false, order: null, error: error.message })
+      }
+    }
+    load()
+    return () => { stopped = true; if (timer) window.clearTimeout(timer) }
+  }, [])
+
+  const order = state.order
+  const paid = order && ['FULFILLMENT_PENDING', 'FULFILLED', 'PAID'].includes(order.status)
+  return (
+    <main className="grid min-h-screen place-items-center bg-[#f6f6f6] px-5 py-12">
+      <section className="w-full max-w-[560px] rounded-[24px] border border-black/10 bg-white p-6 shadow-[0_18px_60px_rgba(0,0,0,.08)] sm:p-8">
+        <BrandMark />
+        {state.loading && <p className="mt-8 text-sm text-[#666]">Memeriksa pembayaran…</p>}
+        {state.error && <div className="mt-8"><h1 className="text-2xl font-medium">Status belum tersedia</h1><p className="mt-3 text-sm leading-6 text-[#666]">{state.error}</p></div>}
+        {order && <>
+          <div className="mt-8 flex items-center gap-3"><span className={`h-2.5 w-2.5 rounded-full ${paid ? 'bg-[#23a45d]' : 'bg-[#e9a62e]'}`} /><p className="text-sm font-medium">{order.status.replaceAll('_', ' ')}</p></div>
+          <h1 className="mt-3 text-[30px] font-medium tracking-[-.7px]">{paid ? 'Pembayaran diterima' : 'Menunggu pembayaran'}</h1>
+          <div className="mt-6 rounded-2xl bg-[#f5f5f5] p-4 text-sm leading-6"><p className="font-medium">{order.product_name} · {order.variant_name}</p><p className="text-[#666]">Order {order.order_id}</p><p className="text-[#666]">Rp {Number(order.amount).toLocaleString('id-ID')}</p></div>
+          {order.delivery_message && <div className="mt-4 rounded-2xl border border-[#b9dfc9] bg-[#f1fbf5] p-4"><p className="text-xs font-semibold uppercase tracking-[.08em] text-[#247346]">Akses siap</p><p className="mt-2 whitespace-pre-wrap text-sm leading-6">{order.delivery_message}</p></div>}
+          {!order.delivery_message && paid && <p className="mt-5 text-sm leading-6 text-[#666]">Pesanan sedang disiapkan. Halaman ini memperbarui status secara otomatis.</p>}
+        </>}
+        <div className="mt-8 flex flex-wrap gap-3"><a href="/" className="inline-flex h-10 items-center rounded-full border border-black/15 px-4 text-sm font-medium">Kembali ke katalog</a><a href={whatsappLink(whatsappMessages.support)} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center rounded-full bg-[#111] px-4 text-sm font-medium text-white">Butuh bantuan</a></div>
+      </section>
+    </main>
   )
 }
 
@@ -741,16 +878,20 @@ function Footer() {
 
 export default function App() {
   const [catalog, setCatalog] = useState('chatgpt')
+  const [checkoutSelection, setCheckoutSelection] = useState(null)
+
+  if (typeof window !== 'undefined' && window.location.pathname === '/order') return <OrderStatusPage />
 
   return (
     <div className="min-h-screen bg-white text-[#0d0d0d]">
       <Header />
       <main>
         <Hero catalog={catalog} />
-        <Pricing catalog={catalog} setCatalog={setCatalog} />
+        <Pricing catalog={catalog} setCatalog={setCatalog} onCheckout={setCheckoutSelection} />
       </main>
       <Footer />
       <SupportChatbot />
+      <CheckoutModal selection={checkoutSelection} onClose={() => setCheckoutSelection(null)} />
     </div>
   )
 }

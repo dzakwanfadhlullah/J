@@ -1,0 +1,13 @@
+{
+  "name": "JStar - X Reply Dispatcher",
+  "nodes": [
+    {"parameters":{"rule":{"interval":[{"field":"minutes","minutesInterval":1}]}},"id":"schedule","name":"Every minute","type":"n8n-nodes-base.scheduleTrigger","typeVersion":1.2,"position":[-500,0]},
+    {"parameters":{"operation":"executeQuery","query":"with next_job as (select id from x_reply_jobs where status = 'approved' and (locked_until is null or locked_until < now()) order by created_at for update skip locked limit 1) update x_reply_jobs j set status = 'processing', locked_by = 'n8n-dispatcher', locked_until = now() + interval '5 minutes', attempt_count = attempt_count + 1, updated_at = now() from next_job where j.id = next_job.id returning j.*, (select post_url from x_posts where post_id = j.post_id) as post_url;"},"id":"reserve","name":"Reserve approved job","type":"n8n-nodes-base.postgres","typeVersion":2.5,"position":[-260,0]},
+    {"parameters":{"method":"POST","url":"http://playwright-worker:3001/reply","sendHeaders":true,"headerParameters":{"parameters":[{"name":"Authorization","value":"=Bearer {{$env.PLAYWRIGHT_WORKER_TOKEN}}"}]},"sendBody":true,"specifyBody":"json","jsonBody":"={{ { job_id: $json.id, account_profile: $json.account_profile, post_url: $('Reserve approved job').item.json.post_url || $json.post_url, reply_text: $json.reply_text, submit: $env.ALLOW_X_SUBMIT === 'true' } }}","options":{"timeout":45000}},"id":"worker","name":"Open X and reply","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[0,0],"continueOnFail":true},
+    {"parameters":{"operation":"executeQuery","query":"={{`update x_reply_jobs set status = '${$json.success ? ($json.mode === 'submitted' ? 'success' : 'preview') : 'retry'}', error_code = ${$json.error_code ? `'${$json.error_code.replace(/'/g, \"''\")}'` : 'null'}, error_message = ${$json.error_message ? `'${$json.error_message.replace(/'/g, \"''\")}'` : 'null'}, locked_by = null, locked_until = null, updated_at = now() where id = '${$json.job_id}'`}}"},"id":"update","name":"Update result","type":"n8n-nodes-base.postgres","typeVersion":2.5,"position":[260,0]}
+  ],
+  "connections":{"Every minute":{"main":[[{"node":"Reserve approved job","type":"main","index":0}]]},"Reserve approved job":{"main":[[{"node":"Open X and reply","type":"main","index":0}]]},"Open X and reply":{"main":[[{"node":"Update result","type":"main","index":0}]]}},
+  "active":false,
+  "settings":{"executionOrder":"v1"},
+  "versionId":"jstar-dispatcher-v1"
+}

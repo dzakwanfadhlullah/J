@@ -18,7 +18,11 @@ npm run build
 npm run preview
 ```
 
-Tombol kontak dan pemesanan diarahkan ke WhatsApp melalui konfigurasi di `src/App.jsx`.
+Tombol produk membuka checkout otomatis; WhatsApp tetap tersedia sebagai kanal bantuan dan fallback.
 
 URL checkout Shopee dapat diatur melalui environment variable `VITE_SHOPEE_URL`.
 URL profil X dapat diatur melalui environment variable `VITE_X_URL`.
+
+## Checkout otomatis dan pipeline X
+
+Fondasi checkout Pakasir, order/status API, Supabase schema, inventory fulfillment, n8n workflows, dan Playwright preview worker tersedia di repository ini. Lihat [docs/AUTOMATION_SETUP.md](docs/AUTOMATION_SETUP.md) untuk setup environment, webhook, database, dan pengujian.

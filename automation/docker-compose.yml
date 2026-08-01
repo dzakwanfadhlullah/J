@@ -1,0 +1,53 @@
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      TZ: ${TZ:-Asia/Jakarta}
+      GENERIC_TIMEZONE: ${TZ:-Asia/Jakarta}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_BASIC_AUTH_ACTIVE: "true"
+      N8N_BASIC_AUTH_USER: ${N8N_USER}
+      N8N_BASIC_AUTH_PASSWORD: ${N8N_PASSWORD}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      MONID_API_KEY: ${MONID_API_KEY}
+      MONID_SEARCH_URL: ${MONID_SEARCH_URL}
+      MONID_QUERY: ${MONID_QUERY}
+      CLASSIFIER_WEBHOOK_URL: ${CLASSIFIER_WEBHOOK_URL}
+      REPLY_DRAFT_WEBHOOK_URL: ${REPLY_DRAFT_WEBHOOK_URL}
+      TELEGRAM_APPROVAL_WEBHOOK_URL: ${TELEGRAM_APPROVAL_WEBHOOK_URL}
+      AUTOMATION_API_TOKEN: ${AUTOMATION_API_TOKEN}
+      X_ACCOUNT_PROFILE: ${X_ACCOUNT_PROFILE:-main}
+      PLAYWRIGHT_WORKER_TOKEN: ${PLAYWRIGHT_WORKER_TOKEN}
+      ALLOW_X_SUBMIT: ${ALLOW_X_SUBMIT:-false}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      playwright-worker:
+        condition: service_healthy
+
+  playwright-worker:
+    build: ./playwright-worker
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      PLAYWRIGHT_HEADLESS: ${PLAYWRIGHT_HEADLESS:-true}
+      ALLOW_X_SUBMIT: ${ALLOW_X_SUBMIT:-false}
+      PLAYWRIGHT_WORKER_TOKEN: ${PLAYWRIGHT_WORKER_TOKEN}
+    volumes:
+      - playwright_profiles:/app/profiles
+      - playwright_screenshots:/app/screenshots
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  n8n_data:
+  playwright_profiles:
+  playwright_screenshots:
