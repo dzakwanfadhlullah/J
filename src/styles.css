@@ -47,6 +47,46 @@ a {
   color: #0d0d0d;
 }
 
+@keyframes catalog-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes carousel-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: hero-in .7s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+.hero-enter-1 { animation-delay: .08s; }
+.hero-enter-2 { animation-delay: .17s; }
+.hero-enter-3 { animation-delay: .28s; }
+
+.reveal-motion {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .7s cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms), transform .7s cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms);
+}
+
+.reveal-motion.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -58,5 +98,11 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero-enter,
+  .reveal-motion {
+    opacity: 1;
+    transform: none;
   }
 }
