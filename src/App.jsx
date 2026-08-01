@@ -20,6 +20,7 @@ import {
   Image as ImageIcon,
   Layers3,
   Menu,
+  MessageCircleQuestion,
   Mic2,
   Music2,
   Palette,
@@ -62,7 +63,43 @@ const whatsappMessages = {
   gemini: 'Halo kak, saya tertarik dengan Google AI Pro untuk Gemini. Bisa bantu jelaskan benefit, masa aktif, dan proses aktivasinya?',
   capcut: 'Halo kak, saya tertarik dengan CapCut Pro. Bisa bantu jelaskan pilihan durasi, jenis akses, dan proses aktivasinya?',
   canva: 'Halo kak, saya tertarik dengan Canva Pro. Bisa bantu jelaskan pilihan durasi, benefit, dan proses aktivasinya?',
+  support: 'Halo kak, saya sudah membaca FAQ di website JStar tetapi masih ada yang ingin saya tanyakan. Bisa dibantu?',
 }
+
+const supportFaqs = [
+  {
+    question: 'Bagaimana cara memesan?',
+    answer: 'Pilih produk dan durasi yang kamu inginkan, lalu tekan tombol pada card. WhatsApp akan terbuka dengan pesan yang sudah disiapkan. Admin akan mengonfirmasi ketersediaan, pembayaran, dan proses aktivasi.',
+  },
+  {
+    question: 'Paket ChatGPT mana yang cocok?',
+    answer: 'ChatGPT Go cocok untuk penggunaan harian yang hemat. Plus Sharing cocok untuk kebutuhan fleksibel dengan beberapa pilihan durasi. Plus Private cocok jika kamu membutuhkan akses personal selama satu bulan.',
+  },
+  {
+    question: 'Berapa lama proses aktivasi?',
+    answer: 'Proses dimulai setelah pembayaran dikonfirmasi. Waktunya dapat berbeda untuk setiap produk dan kondisi stok; admin akan memberikan estimasi terbaru melalui WhatsApp.',
+  },
+  {
+    question: 'Apakah paket memiliki garansi?',
+    answer: 'Ketentuan garansi mengikuti jenis produk dan paket. Plus Private mencantumkan garansi satu bulan. Untuk paket lain, admin akan menjelaskan cakupan garansi sebelum pembayaran.',
+  },
+  {
+    question: 'Apakah bisa menggunakan akun sendiri?',
+    answer: 'Tergantung produk dan jenis akses yang dipilih. Konfirmasikan terlebih dahulu kepada admin. Jangan pernah mengirim OTP atau informasi sensitif sebelum mendapatkan instruksi yang jelas.',
+  },
+  {
+    question: 'Pembayaran bisa melalui apa?',
+    answer: 'Kamu dapat checkout melalui Shopee atau menghubungi admin lewat WhatsApp untuk pilihan pembayaran yang tersedia.',
+  },
+  {
+    question: 'Bagaimana jika akses bermasalah?',
+    answer: 'Hubungi admin melalui WhatsApp dan sertakan nama produk, waktu pembelian, serta tangkapan layar kendala. Admin akan membantu memeriksa akses sesuai ketentuan paket.',
+  },
+  {
+    question: 'Apakah semua produk selalu tersedia?',
+    answer: 'Ketersediaan dapat berubah. Sebaiknya tekan tombol produk dan konfirmasi stok kepada admin sebelum melakukan pembayaran.',
+  },
+]
 
 const plusFeatures = [
   { label: 'Batas penggunaan lebih tinggi dan akses prioritas', icon: Gauge },
@@ -623,6 +660,68 @@ function Pricing({ catalog, setCatalog }) {
   )
 }
 
+function SupportChatbot() {
+  const [open, setOpen] = useState(false)
+  const [activeQuestion, setActiveQuestion] = useState(null)
+
+  useEffect(() => {
+    if (!open) return undefined
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [open])
+
+  return (
+    <>
+      {open && (
+        <section id="support-chat-panel" role="dialog" aria-modal="false" aria-labelledby="support-chat-title" className="fixed bottom-[86px] right-4 z-50 flex max-h-[min(640px,calc(100vh-112px))] w-[min(370px,calc(100vw-32px))] animate-[chat-panel-in_.28s_cubic-bezier(.22,1,.36,1)] flex-col overflow-hidden rounded-[24px] border border-black/10 bg-white/95 shadow-[0_24px_70px_rgba(0,0,0,.18)] backdrop-blur-2xl sm:right-5">
+          <header className="flex items-center justify-between border-b border-black/[.07] bg-[linear-gradient(180deg,#ffffff_0%,#f7f7f7_100%)] px-4 py-3.5">
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 place-items-center rounded-[13px] bg-[#111] text-white shadow-sm"><MessageCircleQuestion size={20} strokeWidth={1.9} /></span>
+              <div>
+                <h2 id="support-chat-title" className="text-sm font-semibold text-[#0d0d0d]">Tanya JStar</h2>
+                <p className="flex items-center gap-1.5 text-xs text-[#666]"><span className="h-1.5 w-1.5 rounded-full bg-[#22a559]" /> Bantuan cepat</p>
+              </div>
+            </div>
+            <button type="button" onClick={() => setOpen(false)} className="grid h-8 w-8 place-items-center rounded-full text-[#555] transition-colors hover:bg-black/[.06] hover:text-black" aria-label="Tutup bantuan"><X size={17} strokeWidth={1.8} /></button>
+          </header>
+
+          <div className="overflow-y-auto px-3.5 py-4">
+            <div className="mb-4 max-w-[90%] rounded-[16px] rounded-tl-[5px] bg-[#f2f2f2] px-3.5 py-3 text-[13px] leading-5 text-[#333]">Halo! Pilih pertanyaan di bawah untuk mendapatkan jawaban cepat.</div>
+            <div className="flex flex-col gap-2">
+              {supportFaqs.map(({ question, answer }, index) => {
+                const expanded = activeQuestion === index
+                return (
+                  <div key={question} className={`overflow-hidden rounded-[14px] border transition-colors ${expanded ? 'border-black/15 bg-[#fafafa]' : 'border-black/[.08] bg-white hover:border-black/15'}`}>
+                    <button type="button" onClick={() => setActiveQuestion(expanded ? null : index)} className="flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left text-[13px] font-medium leading-5 text-[#171717]" aria-expanded={expanded}>
+                      <span>{question}</span>
+                      <ChevronRight className={`shrink-0 transition-transform duration-200 ${expanded ? 'rotate-90' : ''}`} size={16} strokeWidth={1.8} />
+                    </button>
+                    {expanded && <p className="animate-[chat-answer-in_.22s_ease-out] border-t border-black/[.06] px-3.5 pb-3 pt-2.5 text-[12.5px] leading-5 text-[#5b5b5b]">{answer}</p>}
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+
+          <footer className="border-t border-black/[.07] bg-white px-3.5 py-3">
+            <a href={whatsappLink(whatsappMessages.support)} target="_blank" rel="noreferrer" className="flex min-h-10 w-full items-center justify-center rounded-full bg-[#111] px-4 text-sm font-medium text-white transition-transform hover:-translate-y-0.5 hover:bg-[#272727]">
+              Tanya admin di WhatsApp <ArrowUpRight className="ml-1" size={15} strokeWidth={1.8} />
+            </a>
+          </footer>
+        </section>
+      )}
+
+      <button type="button" onClick={() => setOpen((current) => !current)} aria-expanded={open} aria-controls="support-chat-panel" className="fixed bottom-5 right-4 z-50 inline-flex h-[54px] items-center justify-center gap-2 rounded-full bg-[#111] px-[17px] text-white shadow-[0_14px_36px_rgba(0,0,0,.24)] transition-[transform,box-shadow,background] duration-300 hover:-translate-y-0.5 hover:bg-[#252525] hover:shadow-[0_18px_42px_rgba(0,0,0,.28)] sm:right-5">
+        {open ? <X size={21} strokeWidth={1.9} /> : <MessageCircleQuestion size={22} strokeWidth={1.9} />}
+        <span className="hidden text-sm font-medium sm:inline">{open ? 'Tutup' : 'Tanya JStar'}</span>
+      </button>
+    </>
+  )
+}
+
 function Footer() {
   return (
     <footer id="footer" className="bg-white px-5 lg:px-8" data-node-id="170:4070">
@@ -651,6 +750,7 @@ export default function App() {
         <Pricing catalog={catalog} setCatalog={setCatalog} />
       </main>
       <Footer />
+      <SupportChatbot />
     </div>
   )
 }
