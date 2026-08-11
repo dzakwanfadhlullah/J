@@ -479,7 +479,7 @@ function SharingPricingCard({ onCheckout }) {
 
 function PrivatePricingCard({ onCheckout }) {
   return (
-    <PricingCard featured title="Plus Private" description="Ruang personal untuk penggunaan rutin dan pekerjaan serius" price="Rp 120.000" suffix="/ bulan" button="Pilih Private" note="Garansi satu bulan penuh" whatsappMessage={whatsappMessages.private} sku="chatgpt_plus_private_1m" variantOptions={[['chatgpt_plus_private_1m', '1 bulan', 'Rp 120.000']]} onCheckout={onCheckout}>
+    <PricingCard featured title="Plus Private" description="Ruang personal untuk penggunaan rutin dan pekerjaan serius" price="Rp 150.000" suffix="/ bulan" button="Pilih Private" note="Garansi satu bulan penuh" whatsappMessage={whatsappMessages.private} sku="chatgpt_plus_private_1m" variantOptions={[['chatgpt_plus_private_1m', '1 bulan', 'Rp 150.000']]} onCheckout={onCheckout}>
       {plusFeatures.map(({ label, icon }) => <FeatureRow key={label} icon={icon}>{label}</FeatureRow>)}
     </PricingCard>
   )

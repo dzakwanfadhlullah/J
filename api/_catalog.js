@@ -10,7 +10,7 @@ export const catalog = {
   chatgpt_plus_sharing_7d: { product: 'Plus Sharing', variant: '7 hari', amount: 20000 },
   chatgpt_plus_sharing_14d: { product: 'Plus Sharing', variant: '2 minggu', amount: 25000 },
   chatgpt_plus_sharing_1m: { product: 'Plus Sharing', variant: '1 bulan', amount: 30000 },
-  chatgpt_plus_private_1m: { product: 'Plus Private', variant: '1 bulan', amount: 120000 },
+  chatgpt_plus_private_1m: { product: 'Plus Private', variant: '1 bulan', amount: 150000 },
   spotify_1m: { product: 'Spotify', variant: '1 bulan', amount: 20000 },
   netflix_1m: { product: 'Netflix', variant: '1 bulan', amount: 35000 },
   gemini_18m: { product: 'Gemini', variant: '18 bulan', amount: 50000 },
